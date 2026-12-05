@@ -1,0 +1,312 @@
+{{/*
+    The Pulse dashboard, after dashboard.blade.php and its Livewire cards.
+    It receives a pulse.Dashboard. Publish it with: laravel vendor:publish pulse dashboard
+*/}}<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Laravel Pulse</title>
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600" rel="stylesheet"{{with cspNonce}} nonce="{{.}}"{{end}}>
+        <link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACQFBMVEUAAAD6WlXyWmb2Wl77WlXxWmPqWmzpWmzdWnvhWnfjWnXUWojaWoDTWonMWpHLWpLAWqDCWp7CWp3DWp23Wqu7Wqe6WqisWrm2Wq2xWrPsWWalWsKsWrqkWsSGWumDWu2BWu97Wvd7WvZ6Wvh8WvZ5Wvn4Wlr4WlrxWmPyWmHyWmHwWmTpWm3qWmzqWmzpWm3gWnjhWnjgWnjRWovXWoTXWoTMWpHNWpDNWpDLWpPAWqDBWp/AWqDDWpzEWpvEWpvEWpvDWp23Wqy6Wqi6Wqi6Wqi7Wqe7Wqe6Wqe6WqiwWrWxWrOxWrSrWruxWrSyWrKxWrOwWrSlWsOnWsCnWr+mWsGnWr+oWr6oWr+nWsCaWtCaWtCaWs+aWtCdWs2fWsqeWsqeWsudWsyeWsueWsufWsmfWsqeWsucWs6aWtCaWs+aWtCZWtGUWteVWteXWtSVWtaUWteUWteVWteXWtSVWtaVWteUWteSWtqUWtiUWteUWtePWt6OWt+OWt+OWt+OWt+XWtSMWuKLWuOLWuKMWuGLWuOLWuOKWuSLWuOLWuKNWuCOWt+QWt2DWu2CWu+CWu6EWuuCWu6BWu+BWu+DWu17WvZ7Wvd7Wvd7Wvd7Wvd7Wvd8WvZ6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6Wvh6WvjhWnfXWoPNWo/EWpu7Wqe6WqexWrOnWr+oWr+eWsuUWteLWuOBWu97Wvd6Wvj///+vWn4hAAAAsHRSTlMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4NFbGpEEL28DVy/l0CpYoU0bUHM3EaNe/+2RoTwHNi0+PzOWz8sQWVj7VhI9beLsJTiI4xZWhmpsvY+Xjk6iZcuQcnaVIMt/JNk9j8xgs289wtuO9ESIeKi2ADWvyXGdjzn/jgjnEVKeZkBrP6/XEKvPA2iMgXgtIVW/74XDrVhwImyqMOGAsBFqm/VNAAAAABYktHRL/T27NVAAAAB3RJTUUH5wsQDgkSyLkAHwAAASpJREFUOMtjYBh2gJFJTZ2ZBY8CVg1NLW1WPArYdHT19Nlxy3NwGmwwNOLkwqmA29hk40ZTHl6cCvjMzDdtsrDkxyYnIGhlbSNka2e/2cFRGJsCESfnLS6irlvd3D08xbDIi0t4eW/z8fXb5h+wLVBSClOBdFDw9u0hoWE7wiO2R8rIoshFRcfExMTG7YxPSExKTklN25mekQkSAoOs7ByG3F1gkJdfsKuwqLiktKy8onIXHFRVM9TU1gFBfUNjU/Pu3S1yrW3tHZ1d3XUQUN/TC7dKvq9/z54JChMn7Zk8ZaqiHKY7laZN3ztjpqLyrL17Z89RweJTVeW5++bNV1ZesHDRYmVVbGGlvGTpsuXKyitWrlqtjDUmlJevWausrLxu/Wpl7ApGNgAAUsxoMcT6INsAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjMtMTEtMTZUMTQ6MDk6MTgrMDA6MDANsDzYAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIzLTExLTE2VDE0OjA5OjE4KzAwOjAwfO2EZAAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==" rel="icon" type="image/x-icon">
+        <link href="{{vendorAsset "pulse" "pulse.css"}}" rel="stylesheet"{{with cspNonce}} nonce="{{.}}"{{end}}>
+        <style{{with cspNonce}} nonce="{{.}}"{{end}}>
+            .pulse-queue-queued { background: rgba(107,114,128,0.5) }
+            .pulse-queue-processing { background: rgba(147,51,234,0.5) }
+            .pulse-queue-released { background: #eab308 }
+            .pulse-queue-processed { background: #9333ea }
+            .pulse-queue-failed { background: #e11d48 }
+        </style>
+        <script{{with cspNonce}} nonce="{{.}}"{{end}}>
+            const setDarkClass = () => {
+                if (localStorage.theme === 'dark' || ((!('theme' in localStorage) || !['light', 'dark'].includes(localStorage.theme)) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark')
+                } else {
+                    document.documentElement.classList.remove('dark')
+                }
+            }
+            setDarkClass()
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setDarkClass)
+        </script>
+    </head>
+    <body class="bg-gray-50 dark:bg-gray-950 font-sans antialiased">
+        <div class="min-h-screen">
+            <header class="px-5">
+                <div class="container py-3 sm:py-5 mx-auto border-b border-gray-200 dark:border-gray-900">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <svg width="33" height="32" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M15.4566 6.75005C15.9683 6.75596 16.4047 7.09621 16.5001 7.56364L18.8747 19.2038L19.999 17.1682C20.1832 16.8347 20.5526 16.625 20.9559 16.625H31.1744C31.7684 16.625 32.25 17.0727 32.25 17.625C32.25 18.1773 31.7684 18.625 31.1744 18.625H21.6127L19.3581 22.7068C19.1483 23.0867 18.7021 23.3008 18.2475 23.2397C17.7928 23.1786 17.4301 22.8559 17.3445 22.4363L15.376 12.7868L13.1334 22.4607C13.0282 22.9146 12.6007 23.2414 12.1013 23.2498C11.6019 23.2582 11.162 22.9458 11.0393 22.4957L9.30552 16.1378L8.19223 18.0929C8.00581 18.4202 7.64002 18.625 7.2416 18.625H1.32563C0.731576 18.625 0.25 18.1773 0.25 17.625C0.25 17.0727 0.731576 16.625 1.32563 16.625H6.59398L8.71114 12.9071C8.9193 12.5415 9.34805 12.3328 9.78979 12.3821C10.2315 12.4313 10.5951 12.7283 10.7044 13.1292L11.9971 17.8695L14.3918 7.53929C14.4996 7.07421 14.9449 6.74414 15.4566 6.75005Z" fill="url(#paint0_linear_4_31)"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_4_31" x1="16.25" y1="6.74997" x2="16.25" y2="23.25" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F85A5A"/>
+                            <stop offset="0.828125" stop-color="#7A5AF8"/>
+                            </linearGradient>
+                            </defs>
+                            </svg>
+                            <span class="ml-2 text-lg sm:text-2xl text-gray-700 dark:text-gray-300 font-medium"><b class="font-bold">Laravel</b> Pulse</span>
+                        </div>
+                        <div class="flex items-center gap-3 sm:gap-6">
+                            <div class="flex">
+                                {{range .Periods}}<a href="{{.Href}}" class="p-1 font-semibold sm:text-lg {{if .Active}}text-gray-700 dark:text-gray-300{{else}}text-gray-300 dark:text-gray-600 hover:text-gray-400 dark:hover:text-gray-500{{end}}">{{.Label}}</a>{{end}}
+                            </div>
+                            <select id="pulse-theme" aria-label="Theme" class="border-0 bg-transparent text-sm text-gray-500 dark:text-gray-400 focus:ring-0">
+                                <option value="system">System</option>
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="pt-6 px-6 pb-12">
+                {{block "cards" .}}
+                <div id="pulse-cards" class="mx-auto grid default:grid-cols-12 default:gap-6 container">
+                    {{with .Servers}}{{template "servers" .}}{{end}}
+                    {{template "usage" .Usage}}
+                    {{template "queues" .Queues}}
+                    {{template "cache" .Cache}}
+                    {{template "table" .SlowQueries}}
+                    {{template "table" .Exceptions}}
+                    {{template "table" .SlowRequests}}
+                    {{template "table" .SlowJobs}}
+                    {{template "table" .SlowOutgoingRequests}}
+                </div>
+                {{end}}
+            </main>
+        </div>
+        <script{{with cspNonce}} nonce="{{.}}"{{end}}>
+            // Submits the cards' sort selects when they change, as Livewire's wire:model.live.
+            document.addEventListener('change', (event) => {
+                if (event.target.matches('select[data-submit-on-change]')) {
+                    event.target.form.submit()
+                }
+            })
+
+            const theme = document.getElementById('pulse-theme')
+            theme.value = ['light', 'dark'].includes(localStorage.theme) ? localStorage.theme : 'system'
+            theme.addEventListener('change', () => {
+                if (theme.value === 'system') {
+                    localStorage.removeItem('theme')
+                } else {
+                    localStorage.theme = theme.value
+                }
+                setDarkClass()
+            })
+
+            // Livewire's wire:poll.5s: refresh the cards every 5 seconds.
+            setInterval(async () => {
+                if (document.hidden || document.activeElement?.tagName === 'SELECT') {
+                    return
+                }
+                try {
+                    const response = await fetch(window.location.href, { headers: { Accept: 'text/html', 'X-Pulse-Cards': '1' } })
+                    if (! response.ok) {
+                        return
+                    }
+                    const page = new DOMParser().parseFromString(await response.text(), 'text/html')
+                    const cards = page.getElementById('pulse-cards')
+                    if (cards) {
+                        document.getElementById('pulse-cards').replaceWith(cards)
+                    }
+                } catch (error) {
+                    //
+                }
+            }, 5000)
+        </script>
+    </body>
+</html>
+
+{{define "header"}}
+<header class="flex flex-wrap justify-between items-center gap-4 mb-3 @md:mb-6">
+    <div class="flex-1 basis-0 flex-grow-[10000] max-w-full">
+        <div class="flex overflow-hidden gap-2 items-start">
+            <hgroup class="flex flex-wrap items-baseline gap-x-2 overflow-hidden">
+                <h2 class="text-base font-bold text-gray-600 dark:text-gray-300 truncate" title="{{.Name}}">{{.Name}}</h2>
+                <p class="text-gray-400 dark:text-gray-600 font-medium truncate"><small class="text-xs">{{.Details}}</small></p>
+            </hgroup>
+        </div>
+    </div>
+    {{with .Select}}
+    <div class="flex flex-grow">
+        <div class="w-full flex items-center gap-4">
+            <form method="get" class="flex border border-gray-200 dark:border-gray-700 overflow-hidden rounded-md focus-within:ring">
+                {{range .Hidden}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}
+                <label class="px-3 border-r border-inherit bg-gray-100 dark:bg-gray-800/50 text-xs sm:text-sm text-gray-600 dark:text-gray-300 whitespace-nowrap flex items-center">{{.Label}}</label>
+                <select name="{{.Name}}" data-submit-on-change aria-label="{{.Label}}" class="overflow-ellipsis w-full border-0 pl-3 pr-8 py-1 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs sm:text-sm shadow-none focus:ring-0">
+                    {{range .Options}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Label}}</option>{{end}}
+                </select>
+            </form>
+        </div>
+    </div>
+    {{end}}
+</header>
+{{end}}
+
+{{define "no-results"}}
+<div class="h-full flex flex-col items-center justify-center p-4">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="h-8 w-8 stroke-gray-300 dark:stroke-gray-700"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-9 4 18 3-9h4" /></svg>
+    <p class="mt-2 text-sm text-gray-400 dark:text-gray-600">No results</p>
+</div>
+{{end}}
+
+{{define "chart"}}
+<svg class="{{.Class}}" viewBox="0 0 100 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    {{range .Chart.Lines}}<polyline fill="none" stroke="{{.Color}}" stroke-width="1.5" vector-effect="non-scaling-stroke" points="{{.Points}}" />{{end}}
+</svg>
+{{end}}
+
+{{define "count"}}{{if .Approximate}}<span title="{{.Title}}">~{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}
+
+{{define "rows"}}
+<table class="w-full">
+    <colgroup>{{range .Columns}}<col width="{{.Width}}" />{{end}}</colgroup>
+    <thead class="sticky z-10 top-0 bg-white dark:bg-gray-900">
+        <tr>{{range .Columns}}<th class="text-xs text-gray-500 uppercase py-2 first:pl-3 last:pr-3 px-1 @sm:px-3 default:text-left {{.Class}}">{{.Name}}</th>{{end}}</tr>
+    </thead>
+    <tbody>
+        {{range .Rows}}
+        <tr class="h-2 first:h-0"></tr>
+        <tr>
+            {{range .}}<td class="{{.Class}}">
+                {{- if eq .Kind "code"}}<code class="block text-xs text-gray-900 dark:text-gray-100 truncate" title="{{.Text}}">{{.Text}}</code>{{range .Lines}}<p class="mt-1 text-xs text-gray-500 dark:text-gray-400 truncate" title="{{.}}">{{.}}</p>{{end}}
+                {{- else if eq .Kind "badge"}}<span class="text-xs font-mono px-1 border rounded font-semibold {{.Badge}}">{{.Text}}</span>
+                {{- else if eq .Kind "count"}}{{template "count" .}}
+                {{- else if eq .Kind "slowest"}}{{if eq .Text "Unknown"}}<strong>Unknown</strong>{{else}}<strong>{{.Text}}</strong> ms{{end}}
+                {{- else}}{{.Text}}{{end -}}
+            </td>{{end}}
+        </tr>
+        {{end}}
+    </tbody>
+</table>
+{{if .Limited}}<div class="mt-2 text-xs text-gray-400 text-center">Limited to 100 entries</div>{{end}}
+{{end}}
+
+{{define "card-start"}}<section id="{{.ID}}" class="@container flex flex-col p-3 sm:p-6 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 rounded-xl shadow-sm ring-1 ring-gray-900/5 default:col-span-full default:lg:col-span-{{.Cols}} default:row-span-{{.Rows}}">{{end}}
+
+{{define "table"}}
+{{template "card-start" .CardHeader}}
+    {{template "header" .CardHeader}}
+    <div class="@container/scroll-wrapper flex-grow flex w-full overflow-hidden basis-56">
+        <div class="flex-grow basis-full overflow-y-auto space-y-1">
+            {{if .Rows}}{{template "rows" .}}{{else}}{{template "no-results"}}{{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+{{define "cache"}}
+{{template "card-start" .CardHeader}}
+    {{template "header" .CardHeader}}
+    <div class="@container/scroll-wrapper flex-grow flex w-full overflow-hidden basis-56">
+        <div class="flex-grow basis-full overflow-y-auto space-y-1">
+            {{if .Empty}}{{template "no-results"}}{{else}}
+            <div class="flex flex-col gap-6">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="flex flex-col justify-center @sm:block"><span class="text-xl uppercase font-bold text-gray-700 dark:text-gray-300 tabular-nums">{{.Hits}}</span> <span class="text-xs uppercase font-bold text-gray-500 dark:text-gray-400">Hits</span></div>
+                    <div class="flex flex-col justify-center @sm:block"><span class="text-xl uppercase font-bold text-gray-700 dark:text-gray-300 tabular-nums">{{.Misses}}</span> <span class="text-xs uppercase font-bold text-gray-500 dark:text-gray-400">Misses</span></div>
+                    <div class="flex flex-col justify-center @sm:block"><span class="text-xl uppercase font-bold text-gray-700 dark:text-gray-300 tabular-nums">{{.HitRate}}</span> <span class="text-xs uppercase font-bold text-gray-500 dark:text-gray-400">Hit Rate</span></div>
+                </div>
+                {{template "rows" .TableCard}}
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+{{define "usage"}}
+{{template "card-start" .CardHeader}}
+    {{template "header" .CardHeader}}
+    <div class="@container/scroll-wrapper flex-grow flex w-full overflow-hidden basis-56">
+        <div class="flex-grow basis-full overflow-y-auto space-y-1">
+            {{if .Users}}
+            <div class="grid grid-cols-1 @lg:grid-cols-2 @3xl:grid-cols-3 @6xl:grid-cols-4 gap-2">
+                {{range .Users}}
+                <div class="flex items-center justify-between p-3 gap-3 bg-gray-50 dark:bg-gray-800/50 rounded">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <img height="32" width="32" src="{{.Avatar}}" loading="lazy" class="rounded-full" alt="">
+                        <div class="overflow-hidden">
+                            <div class="text-sm text-gray-900 dark:text-gray-100 font-medium truncate" title="{{.Name}}">{{.Name}}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400 truncate" title="{{.Extra}}">{{.Extra}}</div>
+                        </div>
+                    </div>
+                    <div class="text-xl text-gray-900 dark:text-gray-100 font-bold tabular-nums">{{if .Approximate}}<span title="{{.Title}}">~{{.Count}}</span>{{else}}{{.Count}}{{end}}</div>
+                </div>
+                {{end}}
+            </div>
+            {{else}}{{template "no-results"}}{{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+{{define "queues"}}
+{{template "card-start" .CardHeader}}
+    <header class="flex flex-wrap justify-between items-center gap-4 mb-3 @md:mb-6">
+        <div class="flex-1 basis-0 flex-grow-[10000] max-w-full">
+            <hgroup class="flex flex-wrap items-baseline gap-x-2 overflow-hidden">
+                <h2 class="text-base font-bold text-gray-600 dark:text-gray-300 truncate" title="{{.Name}}">{{.Name}}</h2>
+                <p class="text-gray-400 dark:text-gray-600 font-medium truncate"><small class="text-xs">{{.Details}}</small></p>
+            </hgroup>
+        </div>
+        <div class="flex flex-grow">
+            <div class="w-full flex items-center gap-4">
+                <div class="flex flex-wrap gap-4">
+                    {{range .Legend}}<div class="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 font-medium"><div class="h-0.5 w-3 rounded-full pulse-queue-{{.Type}}"></div>{{.Label}}</div>{{end}}
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="@container/scroll-wrapper flex-grow flex w-full overflow-hidden basis-56">
+        <div class="flex-grow basis-full overflow-y-auto space-y-1">
+            {{if .Queues}}
+            <div class="grid gap-3 mx-px mb-px">
+                {{range .Queues}}
+                <div>
+                    <h3 class="font-bold text-gray-700 dark:text-gray-300">{{.Name}}</h3>
+                    <div class="mt-3 relative">{{template "chart" (dict "Chart" .Chart "Class" "w-full h-14")}}</div>
+                </div>
+                {{end}}
+            </div>
+            {{else}}{{template "no-results"}}{{end}}
+        </div>
+    </div>
+</section>
+{{end}}
+
+{{define "servers"}}
+<section id="servers" class="overflow-x-auto pb-px default:col-span-full default:lg:col-span-full default:row-span-1">
+    <div class="grid grid-cols-[max-content,minmax(max-content,1fr),max-content,minmax(min-content,2fr),max-content,minmax(min-content,2fr),minmax(max-content,1fr)]">
+        <div></div>
+        <div></div>
+        <div class="text-xs uppercase text-left text-gray-500 dark:text-gray-400 font-bold">CPU</div>
+        <div></div>
+        <div class="text-xs uppercase text-left text-gray-500 dark:text-gray-400 font-bold">Memory</div>
+        <div></div>
+        <div class="text-xs uppercase text-left text-gray-500 dark:text-gray-400 font-bold">Storage</div>
+        {{$padding := .Padding}}
+        {{range .Servers}}
+        {{$fade := ""}}{{if not .Recent}}{{$fade = "opacity-25 animate-pulse"}}{{end}}
+        <div class="flex items-center {{$padding}}" title="{{.Ago}}">
+            {{if .Recent}}<div class="w-5 flex justify-center mr-1"><div class="h-1 w-1 bg-green-500 rounded-full animate-pulse"></div></div>{{else}}<div class="w-5 h-5 mr-1 text-red-500 text-center">&#x2715;</div>{{end}}
+        </div>
+        <div class="flex items-center pr-8 xl:pr-12 {{$padding}} {{$fade}}"><span class="text-base font-bold text-gray-600 dark:text-gray-300" title="{{.Name}}">{{.Name}}</span></div>
+        <div class="flex items-center {{$padding}} {{$fade}}"><div class="text-xl font-bold text-gray-700 dark:text-gray-200 w-14 whitespace-nowrap tabular-nums">{{.CPU}}%</div></div>
+        <div class="flex items-center pr-8 xl:pr-12 {{$padding}} {{$fade}}"><div class="w-full min-w-[5rem] max-w-xs h-9 relative">{{template "chart" (dict "Chart" .CPUChart "Class" "w-full h-9 ring-1 ring-gray-900/5 bg-white dark:bg-gray-900 rounded-md shadow-sm")}}</div></div>
+        <div class="flex items-center {{$padding}} {{$fade}}"><div class="w-36 flex-shrink-0 whitespace-nowrap tabular-nums"><span class="text-xl font-bold text-gray-700 dark:text-gray-200">{{.MemoryUsed}}</span> <span class="text-sm font-medium text-gray-500 dark:text-gray-400">/ {{.MemoryTotal}}</span></div></div>
+        <div class="flex items-center pr-8 xl:pr-12 {{$padding}} {{$fade}}"><div class="w-full min-w-[5rem] max-w-xs h-9 relative">{{template "chart" (dict "Chart" .MemoryChart "Class" "w-full h-9 ring-1 ring-gray-900/5 bg-white dark:bg-gray-900 rounded-md shadow-sm")}}</div></div>
+        <div class="flex items-center gap-8 {{$padding}} {{$fade}}">
+            {{range .Storage}}
+            <div class="flex items-center gap-4" title="Directory: {{.Directory}}">
+                <div class="whitespace-nowrap tabular-nums"><span class="text-xl font-bold text-gray-700 dark:text-gray-200">{{.Used}}</span> <span class="text-sm font-medium text-gray-500 dark:text-gray-400">/ {{.Total}}</span></div>
+                <svg class="h-8 w-8" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#e5e7eb" stroke-width="4" /><circle cx="18" cy="18" r="15.9" fill="none" stroke="#9333ea" stroke-width="4" stroke-dasharray="{{.Percent}} 100" transform="rotate(-90 18 18)" pathLength="100" /></svg>
+            </div>
+            {{end}}
+        </div>
+        {{end}}
+    </div>
+</section>
+{{end}}
