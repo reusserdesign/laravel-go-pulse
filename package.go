@@ -27,7 +27,7 @@ var dist embed.FS
 
 // Package installs Pulse for the application's user type U, whose users the
 // Application Usage card shows. U is any struct that auth.Session logs in.
-type Package[U any] struct {
+type Package[U auth.Authenticatable] struct {
 	configure    []func(cfg *Config)
 	gate         func(r *web.Request, user *U) bool
 	users        UserResolver
@@ -40,7 +40,7 @@ type Package[U any] struct {
 
 // New returns the package. Each configure function changes the settings read
 // from the environment.
-func New[U any](configure ...func(cfg *Config)) *Package[U] {
+func New[U auth.Authenticatable](configure ...func(cfg *Config)) *Package[U] {
 	return &Package[U]{configure: configure}
 }
 
@@ -248,4 +248,4 @@ func (p *Package[U]) Dashboard(r *web.Request) *web.Response {
 	return res
 }
 
-var _ laravel.Package = (*Package[struct{}])(nil)
+var _ laravel.Package = (*Package[auth.Authenticatable])(nil)

@@ -26,7 +26,7 @@ type UserResolver func(ctx context.Context, ids []string) (map[string]User, erro
 // modelUsers finds each user with auth.ModelUsers and shows its Name, Email
 // and Avatar fields, with a Gravatar when it has no avatar, as PHP's Users
 // resolver does.
-func modelUsers[U any](ctx context.Context, ids []string) (map[string]User, error) {
+func modelUsers[U auth.Authenticatable](ctx context.Context, ids []string) (map[string]User, error) {
 	users := map[string]User{}
 	for _, id := range ids {
 		found, err := auth.ModelUsers[U]{}.Find(ctx, id)
