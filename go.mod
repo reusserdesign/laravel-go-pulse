@@ -3,8 +3,8 @@ module github.com/reusserdesign/laravel-go-pulse
 go 1.27
 
 require (
-	github.com/redis/go-redis/v9 v9.23.0
-	go.laravel.com v0.2.0
+	github.com/redis/go-redis/v9 v9.24.1
+	go.laravel.com v0.3.0
 )
 
 require (
