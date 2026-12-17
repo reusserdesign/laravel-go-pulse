@@ -55,4 +55,23 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Test
-        run: go test -race ./...
+        run: go test -race -coverprofile=coverage.out ./...
+      - name: Coverage
+        if: matrix.database == 'sqlite'
+        run: |
+          {
+            echo '### Test coverage'
+            echo
+            echo "**Total: $(go tool cover -func=coverage.out | tail -1 | awk '{print $NF}')** of statements"
+            echo
+            echo '| Package | Coverage |'
+            echo '| --- | --- |'
+            awk 'NR > 1 { stmts[$1] = $2; if ($3 > 0) hit[$1] = 1 }
+              END {
+                for (block in stmts) {
+                  pkg = block; sub(/\/[^\/]*$/, "", pkg)
+                  total[pkg] += stmts[block]; if (block in hit) covered[pkg] += stmts[block]
+                }
+                for (pkg in total) printf "| `%s` | %.1f%% |\n", pkg, 100 * covered[pkg] / total[pkg]
+              }' coverage.out | sort
+          } >> "$GITHUB_STEP_SUMMARY"
